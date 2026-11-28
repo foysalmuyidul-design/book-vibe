@@ -1,0 +1,66 @@
+'use client'
+
+import ListedBookCard from "@/components/listedBooksPage/ListedBookCard";
+import { BooksContext } from "@/context/BooksContext";
+import { useContext, useState } from "react";
+
+const Page = () => {
+
+  
+
+  const {readBooks, wishList} = useContext(BooksContext)
+  
+  return (
+    <div>
+      <h2 className="text-center bg-[#f3f3f3] py-5 rounded-xl text-2xl font-bold mb-5">Books</h2>
+
+<div className="flex justify-center w-full my-6">
+  <div className="dropdown dropdown-center">
+    {/* Green Button */}
+    <div
+      tabIndex={0}
+      role="button"
+      className="btn w-48 bg-[#23BE0A] hover:bg-[#1fa809] text-white border-none rounded-lg font-semibold text-base flex items-center justify-center gap-2"
+    >
+      <span>Sort By</span>
+      <svg
+        xmlns="http://w3.org"
+        fill="none"
+        viewBox="0 0 24 24"
+        strokeWidth={2}
+        stroke="currentColor"
+        className="w-5 h-5"
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+      </svg>
+    </div>
+
+    {/* Dropdown Menu */}
+    <ul
+      tabIndex={-1}
+      className="dropdown-content menu bg-[#F4F4F5] rounded-b-lg z-10 w-48 p-2 shadow-sm text-[#131313]/80"
+    >
+      <li>
+        <a className="justify-center py-2 hover:bg-[#E4E4E7]">Rating</a>
+      </li>
+      <li>
+        <a className="justify-center py-2 hover:bg-[#E4E4E7]">Number of pages</a>
+      </li>
+      <li>
+        <a className="justify-center py-2 hover:bg-[#E4E4E7]">Publisher year</a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+
+
+
+      <div>
+       {readBooks.map(book=> <ListedBookCard key={book.bookId} book = {book} />)}
+    </div>
+    </div>
+  );
+};
+export default Page

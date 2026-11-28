@@ -19,7 +19,7 @@ const BookCard = ({ book }:{book:IBook}) => {
 
   return (
 
-    <Link href={`/books/${bookId}`} className="block transition-transform duration-200 hover:-translate-y-1 ">
+    <Link href={`/${bookId}`} className="block transition-transform duration-200 hover:-translate-y-1 ">
     <div className="hover:bg-amber-100/10 card  bg-base-100 border border-gray-200 rounded-2xl p-6 shadow-sm">
       {/* Book Cover Container */}
       <figure className="bg-[#F3F3F3] rounded-2xl py-8 px-12 flex justify-center items-center">

@@ -1,3 +1,4 @@
+import ReadButton from "@/components/bookDetails/ReadButton";
 import { IBook } from "@/types/books.type";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -116,9 +117,11 @@ const ParamsSuspenseSolve= async({params}:{ params: Promise<{ bookID: string }> 
 
           {/* Action Buttons */}
           <div className="flex items-center gap-4 mt-2">
-            <button className="btn btn-outline border-gray-300 text-[#131313] hover:bg-gray-100 hover:border-gray-400 px-7 rounded-lg font-semibold text-base">
+            <ReadButton book = {book} />
+            
+            {/* <button className="btn btn-outline border-gray-300 text-[#131313] hover:bg-gray-100 hover:border-gray-400 px-7 rounded-lg font-semibold text-base">
               Read
-            </button>
+            </button> */}
             <button className="btn border-none bg-[#50B1C9] hover:bg-[#3f9bb2] text-white px-7 rounded-lg font-semibold text-base">
               Wishlist
             </button>

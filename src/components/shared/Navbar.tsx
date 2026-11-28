@@ -10,7 +10,7 @@ const Navbar = () => {
       </li>
 
       <li className="text-xl">
-        <Link href={"/books"}>Listed Books</Link>
+        <Link href={"/listedbooks"}>Listed Books</Link>
       </li>
       <li className="text-xl">
         <Link href={"/pagestoread"}>Pages to Read</Link>
