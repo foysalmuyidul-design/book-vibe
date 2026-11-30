@@ -124,12 +124,7 @@ const ParamsSuspenseSolve = async ({
 
             <WishButton book={book} />
 
-            {/* <button className="btn btn-outline border-gray-300 text-[#131313] hover:bg-gray-100 hover:border-gray-400 px-7 rounded-lg font-semibold text-base">
-              Read
-            </button> */}
-            {/* <button className="btn border-none bg-[#50B1C9] hover:bg-[#3f9bb2] text-white px-7 rounded-lg font-semibold text-base">
-              Wishlist
-            </button> */}
+            
           </div>
         </div>
       </div>

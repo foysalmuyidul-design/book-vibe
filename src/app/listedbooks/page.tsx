@@ -2,10 +2,34 @@
 
 import ListedBookCard from "@/components/listedBooksPage/ListedBookCard";
 import { BooksContext } from "@/context/BooksContext";
+import { IBook } from "@/types/books.type";
 import { useContext, useState } from "react";
 
 const Page = () => {
   const { readBooks, wishList } = useContext(BooksContext);
+
+  const [sortBy, setSortBy] = useState<"" | "rating" | "pages" | "year">("");
+
+  const handleSetSortBy = (sortByValue: "rating" | "pages" | "year") => {
+    setSortBy(sortByValue);
+  };
+
+  const sortBooks = (books: IBook[]) => {
+    const sortedBooks = [...books];
+
+    if (sortBy === "rating") {
+      sortedBooks.sort((a, b) => b.rating - a.rating);
+    } else if (sortBy === "pages") {
+      sortedBooks.sort((a, b) => b.totalPages - a.totalPages);
+    } else if (sortBy === "year") {
+      sortedBooks.sort((a, b) => b.yearOfPublishing - a.yearOfPublishing);
+    }
+
+    return sortedBooks;
+  };
+
+  const sortedReadBooks = sortBooks(readBooks);
+  const sortedWishBooks = sortBooks(wishList);
 
   return (
     <div>
@@ -13,7 +37,7 @@ const Page = () => {
         Books
       </h2>
 
-      <div className="flex justify-center w-full my-6">
+      <div className="flex justify-center w-full mt-6 mb-18">
         <div className="dropdown dropdown-center">
           {/* Green Button */}
           <div
@@ -44,17 +68,28 @@ const Page = () => {
             className="dropdown-content menu bg-[#F4F4F5] rounded-b-lg z-10 w-48 p-2 shadow-sm text-[#131313]/80"
           >
             <li>
-              <a className="justify-center py-2 hover:bg-[#E4E4E7]">Rating</a>
+              <p
+                onClick={() => handleSetSortBy("rating")}
+                className="justify-center py-2 hover:bg-[#E4E4E7]"
+              >
+                Rating
+              </p>
             </li>
             <li>
-              <a className="justify-center py-2 hover:bg-[#E4E4E7]">
+              <p
+                onClick={() => handleSetSortBy("pages")}
+                className="justify-center py-2 hover:bg-[#E4E4E7]"
+              >
                 Number of pages
-              </a>
+              </p>
             </li>
             <li>
-              <a className="justify-center py-2 hover:bg-[#E4E4E7]">
+              <p
+                onClick={() => handleSetSortBy("year")}
+                className="justify-center py-2 hover:bg-[#E4E4E7]"
+              >
                 Publisher year
-              </a>
+              </p>
             </li>
           </ul>
         </div>
@@ -70,7 +105,7 @@ const Page = () => {
         />
         <div className="tab-content bg-base-100 border-base-300 p-6">
           {readBooks.length > 0 ? (
-            readBooks.map((book) => (
+            sortedReadBooks.map((book) => (
               <ListedBookCard key={book.bookId} book={book} />
             ))
           ) : (
@@ -87,7 +122,7 @@ const Page = () => {
         />
         <div className="tab-content bg-base-100 border-base-300 p-6">
           {wishList.length > 0 ? (
-            wishList.map((book) => (
+            sortedWishBooks.map((book) => (
               <ListedBookCard key={book.bookId} book={book} />
             ))
           ) : (
@@ -95,12 +130,6 @@ const Page = () => {
           )}
         </div>
       </div>
-
-      {/* <div>
-        {readBooks.map((book) => (
-          <ListedBookCard key={book.bookId} book={book} />
-        ))}
-      </div> */}
     </div>
   );
 };
