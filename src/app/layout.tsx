@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/shared/Navbar";
 import BooksProvider from "@/context/BooksContext";
+import { ToastContainer } from "react-toastify";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,22 +28,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-
         <BooksProvider>
+          <ToastContainer position="top-right" autoClose={1000} theme="dark" />
 
+          <div className="max-w-[90%] mx-auto">
+            <Navbar />
 
-        <div className="max-w-[90%] mx-auto">
-          <Navbar />
+            <div>{children}</div>
 
-          <div>{children}</div>
-
-          <div>Footer</div>
-        </div>
-
+            <div>Footer</div>
+          </div>
         </BooksProvider>
-
-
-
       </body>
     </html>
   );

@@ -1,26 +1,13 @@
+import { IBook } from "@/types/books.type";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
-export interface Book {
-  bookId: number;
-  bookName: string;
-  author: string;
-  image: string;
-  review: string;
-  totalPages: number;
-  rating: number;
-  category: string;
-  tags: string[];
-  publisher: string;
-  yearOfPublishing: number;
-}
-
 interface BookCardProps {
-  book: Book;
-  onViewDetails?: (bookId: number) => void;
+  book: IBook;
 }
 
-const ListedBookCard: React.FC<BookCardProps> = ({ book, onViewDetails }) => {
+const ListedBookCard: React.FC<BookCardProps> = ({ book }) => {
   const {
     bookId,
     bookName,
@@ -38,18 +25,13 @@ const ListedBookCard: React.FC<BookCardProps> = ({ book, onViewDetails }) => {
     <div className="flex flex-col sm:flex-row gap-6 p-6 border border-gray-200 rounded-2xl bg-white">
       {/* Left Cover Image Container */}
       <div className="w-full sm:w-56 h-60 bg-[#131313]/5 rounded-2xl flex items-center justify-center p-6 shrink-0">
-      <Image
-                width={100}
-                height={100}
-                src={image}
-                alt={bookName}
-                className="h-full object-contain drop-shadow-md"
-              />
-        {/* <img
+        <Image
+          width={100}
+          height={100}
           src={image}
           alt={bookName}
           className="h-full object-contain drop-shadow-md"
-        /> */}
+        />
       </div>
 
       {/* Right Book Details */}
@@ -145,12 +127,12 @@ const ListedBookCard: React.FC<BookCardProps> = ({ book, onViewDetails }) => {
           <span className="px-5 py-2 bg-[#FFAC33]/15 text-[#FFAC33] text-sm font-medium rounded-full">
             Rating: {rating}
           </span>
-          <button
-            onClick={() => onViewDetails?.(bookId)}
-            className="px-6 py-2 bg-[#23BE0A] hover:bg-green-700 text-white text-sm font-medium rounded-full transition cursor-pointer"
-          >
-            View Details
-          </button>
+
+          <Link href={`/${bookId}`}>
+            <button className="px-6 py-2 bg-[#23BE0A] hover:bg-green-700 text-white text-sm font-medium rounded-full transition cursor-pointer">
+              View Details
+            </button>
+          </Link>
         </div>
       </div>
     </div>

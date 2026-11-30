@@ -2,8 +2,10 @@ import { IBook } from "@/types/books.type";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import ReadButton from "../bookDetails/ReadButton";
+import WishButton from "../bookDetails/WishButton";
 
-const BookCard = ({ book }:{book:IBook}) => {
+const BookCard = ({ book }: { book: IBook }) => {
   // Fallback sample data matching your JSON if no prop is passed
   const bookData = book || {
     bookId: 1,
@@ -18,8 +20,6 @@ const BookCard = ({ book }:{book:IBook}) => {
   const { bookId, bookName, author, image, rating, category, tags } = bookData;
 
   return (
-
-    <Link href={`/${bookId}`} className="block transition-transform duration-200 hover:-translate-y-1 ">
     <div className="hover:bg-amber-100/10 card  bg-base-100 border border-gray-200 rounded-2xl p-6 shadow-sm">
       {/* Book Cover Container */}
       <figure className="bg-[#F3F3F3] rounded-2xl py-8 px-12 flex justify-center items-center">
@@ -77,8 +77,20 @@ const BookCard = ({ book }:{book:IBook}) => {
           </div>
         </div>
       </div>
+      <div className="flex items-center gap-4 mt-2">
+        <ReadButton book={book} />
+
+        <WishButton book={book} />
+      </div>
+
+      <Link href={`/${bookId}`}>
+        <div className="flex items-center gap-4 mt-2">
+          <button className="btn btn-outline border-gray-300 text-[#131313] hover:bg-gray-100 hover:border-gray-400 px-7 rounded-lg font-semibold text-base w-full">
+            View Details
+          </button>
+        </div>
+      </Link>
     </div>
-    </Link>
   );
 };
 

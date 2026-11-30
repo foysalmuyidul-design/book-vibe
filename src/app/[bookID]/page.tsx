@@ -1,28 +1,32 @@
 import ReadButton from "@/components/bookDetails/ReadButton";
+import WishButton from "@/components/bookDetails/WishButton";
 import { IBook } from "@/types/books.type";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 const getBookById = async (bookID: string): Promise<IBook | undefined> => {
-    const res = await fetch('http://localhost:3000/booksData.json', {
-        cache: 'no-store'
-    })
-    
-    const books: IBook[] = await res.json()
-    return books.find(book => book.bookId === Number(bookID))
-}
+  const res = await fetch("http://localhost:3000/booksData.json", {
+    cache: "no-store",
+  });
 
+  const books: IBook[] = await res.json();
+  return books.find((book) => book.bookId === Number(bookID));
+};
 
-const ParamsSuspenseSolve= async({params}:{ params: Promise<{ bookID: string }> }) => {
-    const {bookID} = await params
-    const book = await getBookById(bookID)
+const ParamsSuspenseSolve = async ({
+  params,
+}: {
+  params: Promise<{ bookID: string }>;
+}) => {
+  const { bookID } = await params;
+  const book = await getBookById(bookID);
 
-    if (!book) {
+  if (!book) {
     notFound();
-    }
+  }
 
-    const {
+  const {
     bookName,
     author,
     image,
@@ -34,10 +38,9 @@ const ParamsSuspenseSolve= async({params}:{ params: Promise<{ bookID: string }> 
     publisher,
     yearOfPublishing,
   } = book;
-    
-    
-    return (
-         <div className="max-w-6xl mx-auto px-4 py-12">
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 py-12">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
         {/* Left Column: Book Cover */}
         <div className="bg-[#F3F3F3] rounded-2xl p-12 flex justify-center items-center">
@@ -117,29 +120,28 @@ const ParamsSuspenseSolve= async({params}:{ params: Promise<{ bookID: string }> 
 
           {/* Action Buttons */}
           <div className="flex items-center gap-4 mt-2">
-            <ReadButton book = {book} />
-            
+            <ReadButton book={book} />
+
+            <WishButton book={book} />
+
             {/* <button className="btn btn-outline border-gray-300 text-[#131313] hover:bg-gray-100 hover:border-gray-400 px-7 rounded-lg font-semibold text-base">
               Read
             </button> */}
-            <button className="btn border-none bg-[#50B1C9] hover:bg-[#3f9bb2] text-white px-7 rounded-lg font-semibold text-base">
+            {/* <button className="btn border-none bg-[#50B1C9] hover:bg-[#3f9bb2] text-white px-7 rounded-lg font-semibold text-base">
               Wishlist
-            </button>
+            </button> */}
           </div>
         </div>
       </div>
     </div>
-    );
+  );
 };
 
-
-const Page = ({params}:{ params: Promise<{ bookID: string }> }) => {
-    
-    return (
-        <Suspense fallback={<h1>Loading...</h1>}>
-
-            <ParamsSuspenseSolve params = {params} />
-        </Suspense>
-    );
+const Page = ({ params }: { params: Promise<{ bookID: string }> }) => {
+  return (
+    <Suspense fallback={<h1>Loading...</h1>}>
+      <ParamsSuspenseSolve params={params} />
+    </Suspense>
+  );
 };
-export default Page
+export default Page;
