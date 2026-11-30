@@ -6,12 +6,27 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 const getBookById = async (bookID: string): Promise<IBook | undefined> => {
-  const res = await fetch("http://localhost:3000/booksData.json", {
+
+
+
+  try{
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/booksData.json`, {
     cache: "no-store",
   });
 
-  const books: IBook[] = await res.json();
-  return books.find((book) => book.bookId === Number(bookID));
+  if (!res.ok) {
+      throw new Error(`Failed to fetch books: ${res.status}`);
+    }
+
+    const books: IBook[] = await res.json();
+    return books.find((book) => book.bookId === Number(bookID));
+  
+
+  } catch (error){
+    console.error("Error fetching books data: ", error);
+    return undefined;
+  }
+  
 };
 
 const ParamsSuspenseSolve = async ({
@@ -123,8 +138,6 @@ const ParamsSuspenseSolve = async ({
             <ReadButton book={book} />
 
             <WishButton book={book} />
-
-            
           </div>
         </div>
       </div>
