@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import BookCard from "./BookCard";
 import { IBook } from "@/types/books.type";
+import { unstable_rethrow } from "next/navigation";
 
 const getBooks = async () => {
 
@@ -9,6 +10,7 @@ const getBooks = async () => {
   return res.json();
 
   } catch (error){
+    unstable_rethrow(error); // Lets Next.js handle prerender signals
     console.error("Error fetching books data: ", error);
     return [];
   }
