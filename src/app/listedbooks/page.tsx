@@ -6,9 +6,16 @@ import { IBook } from "@/types/books.type";
 import { useContext, useState } from "react";
 
 const Page = () => {
-  const { readBooks, wishList } = useContext(BooksContext);
+  const booksContext = useContext(BooksContext);
 
   const [sortBy, setSortBy] = useState<"" | "rating" | "pages" | "year">("");
+
+  // Guard clause to satisfy TypeScript's null check
+  if (!booksContext) {
+    throw new Error("Page must be used within a BooksProvider");
+  }
+
+  const { readBooks, wishList } = booksContext;
 
   const handleSetSortBy = (sortByValue: "rating" | "pages" | "year") => {
     setSortBy(sortByValue);

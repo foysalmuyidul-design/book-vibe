@@ -5,25 +5,23 @@ import { createContext, Dispatch, ReactNode, SetStateAction, useState } from "re
 
 
 // 2. Define the shape of the context value
-interface BooksContextType {
+interface IBooksContextType {
   readBooks: IBook[];
   setReadBooks: Dispatch<SetStateAction<IBook[]>>;
   wishList: IBook[];
   setWishList: Dispatch<SetStateAction<IBook[]>>;
 }
 
-// 3. Define the props for the Provider component
-interface BooksProviderProps {
-  children: ReactNode;
-}
 
-export const BooksContext = createContext({})
+
+
+export const BooksContext = createContext<IBooksContextType | null>(null)
 
 const BooksProvider = ({children}: {children: ReactNode}) => {
-    const [readBooks, setReadBooks] = useState([])
-    const [wishList, setWishList] = useState([])
+    const [readBooks, setReadBooks] = useState<IBook[]>([])
+    const [wishList, setWishList] = useState<IBook[]>([])
 
-    const sharedData = {
+    const sharedData: IBooksContextType = {
         readBooks,
         setReadBooks,
         wishList, 

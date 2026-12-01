@@ -6,7 +6,14 @@ import { useContext } from "react";
 import { toast } from "react-toastify";
 
 const WishButton = ({ book }: { book: IBook }) => {
-  const { wishList, setWishList } = useContext(BooksContext);
+  const booksContext  = useContext(BooksContext);
+
+   // Guard clause to satisfy TypeScript's null check
+  if (!booksContext) {
+    throw new Error("Page must be used within a BooksProvider");
+  }
+
+  const { wishList , setWishList } = booksContext;
 
   const handleAddToWish = () => {
     if (wishList.some((item: IBook) => item.bookId === book.bookId)) {

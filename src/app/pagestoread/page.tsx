@@ -54,8 +54,13 @@ const CustomColorLabel = (props: LabelProps) => {
 
 
 const Page = () => {
-    const {readBooks} = useContext(BooksContext)
-    console.log(readBooks.length);
+    const booksContext = useContext(BooksContext)
+    
+    if (!booksContext) {
+    throw new Error("Page must be used within a BooksProvider");
+  }
+
+  const { readBooks } = booksContext;
 
     // #region Sample data
 const data = readBooks.map((book:IBook, index:number) =>  {

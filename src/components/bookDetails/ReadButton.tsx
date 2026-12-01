@@ -6,7 +6,14 @@ import { useContext } from "react";
 import { toast } from "react-toastify";
 
 const ReadButton = ({ book }: { book: IBook }) => {
-  const { readBooks, setReadBooks } = useContext(BooksContext);
+  const booksContext  = useContext(BooksContext);
+
+   // Guard clause to satisfy TypeScript's null check
+  if (!booksContext) {
+    throw new Error("Page must be used within a BooksProvider");
+  }
+
+  const { readBooks, setReadBooks } = booksContext;
 
   const handleAddToRead = () => {
     if (readBooks.some((item: IBook) => item.bookId === book.bookId)) {
